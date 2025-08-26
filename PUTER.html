@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenRouter AI Test</title>
+</head>
+<body>
+    <h1>Ask GPT via OpenRouter (Local Test Only)</h1>
+    <input type="text" id="question" placeholder="Type your question" style="width:300px;">
+    <button onclick="askGPT()">Ask</button>
+    <pre id="response"></pre>
+
+    <script>
+        async function askGPT() {
+            const question = document.getElementById("question").value;
+            const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer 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"
+                },
+                body: JSON.stringify({
+                    model: "gpt-4o-mini",
+                    messages: [{ role: "user", content: question }]
+                })
+            });
+
+            const data = await res.json();
+            document.getElementById("response").innerText = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>
